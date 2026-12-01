@@ -3,6 +3,7 @@
 package foo.starred.kontext.api.scheduling.scheduler.impl
 
 import foo.starred.kontext.api.scheduling.scheduler.data.queue.SchedulerTickQueue
+import foo.starred.kontext.api.scheduling.scheduler.data.sequence.SchedulerSequence
 import foo.starred.kontext.api.scheduling.scheduler.data.tasks.base.SchedulerTask
 import foo.starred.kontext.api.scheduling.scheduler.data.tasks.impl.SchedulerTimerTask
 import foo.starred.kontext.api.scheduling.scheduler.data.ticks.SchedulerTicks
@@ -36,27 +37,65 @@ open class AbstractScheduler {
         server.tick()
     }
 
+    fun client(delay: Int, start: Boolean = false, action: () -> Unit): SchedulerTask {
+        return (if (start) client0 else client1).schedule(delay.toLong(), action)
+    }
+
+    fun server(delay: Int, action: () -> Unit): SchedulerTask {
+        return server.schedule(delay.toLong(), action)
+    }
+
+    fun timer(delay: Duration, action: () -> Unit): SchedulerTask {
+        return SchedulerTimerTask(executor.schedule({ safely { action() } }, delay.inWholeMilliseconds, TimeUnit.MILLISECONDS))
+    }
+
+    fun repeatClient(interval: Int, delay: Int = interval, start: Boolean = false, action: () -> Unit): SchedulerTask {
+        return (if (start) client0 else client1).repeat(interval.toLong(), delay.toLong(), action)
+    }
+
+    fun repeatServer(interval: Int, delay: Int = interval, action: () -> Unit): SchedulerTask {
+        return server.repeat(interval.toLong(), delay.toLong(), action)
+    }
+
+    fun repeatTimer(interval: Duration, delay: Duration = interval, action: () -> Unit): SchedulerTask {
+        return SchedulerTimerTask(executor.scheduleAtFixedRate(action, delay.inWholeMilliseconds, interval.inWholeMilliseconds, TimeUnit.MILLISECONDS))
+    }
+
+    fun sequence(action: suspend SchedulerSequence.() -> Unit): SchedulerTask {
+        return deferredSequence(action).apply { start() }
+    }
+
+    fun deferredSequence(action: suspend SchedulerSequence.() -> Unit): SchedulerSequence {
+        return SchedulerSequence(this, action)
+    }
+
+    @Deprecated("Use client() instead")
     fun schedule(delay: ClientTicks, action: () -> Unit): SchedulerTask {
         return delay.queue.schedule(delay.value.toLong(), action)
     }
 
+    @Deprecated("Use server() instead")
     fun schedule(delay: ServerTicks, action: () -> Unit): SchedulerTask {
         return server.schedule(delay.value.toLong(), action)
     }
 
+    @Deprecated("Use timer() instead")
     fun schedule(delay: Duration, action: () -> Unit): SchedulerTask {
         return SchedulerTimerTask(executor.schedule({ safely { action() } }, delay.inWholeMilliseconds, TimeUnit.MILLISECONDS))
     }
 
+    @Deprecated("Use repeatClient() instead")
     fun repeat(interval: ClientTicks, delay: ClientTicks = interval, action: () -> Unit): SchedulerTask {
         require((interval.packed and 1L) == (delay.packed and 1L)) { "Delay phase must match interval phase" }
         return interval.queue.repeat(interval.value.toLong(), delay.value.toLong(), action)
     }
 
+    @Deprecated("Use repeatServer() instead")
     fun repeat(interval: ServerTicks, delay: ServerTicks = interval, action: () -> Unit): SchedulerTask {
         return server.repeat(interval.value.toLong(), delay.value.toLong(), action)
     }
 
+    @Deprecated("Use repeatTimer() instead")
     fun repeat(interval: Duration, delay: Duration = interval, action: () -> Unit): SchedulerTask {
         return SchedulerTimerTask(executor.scheduleAtFixedRate(action, delay.inWholeMilliseconds, interval.inWholeMilliseconds, TimeUnit.MILLISECONDS))
     }

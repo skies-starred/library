@@ -20,13 +20,13 @@ class SchedulerTickQueue {
 
     fun schedule(delay: Long, action: () -> Unit): SchedulerTask {
         val task = SchedulerTickTask(action)
-        pending.computeIfAbsent(current + delay) { ConcurrentLinkedQueue() } += task
+        pending.computeIfAbsent(current + delay.coerceAtLeast(1)) { ConcurrentLinkedQueue() } += task
         return task
     }
 
     fun repeat(interval: Long, delay: Long, action: () -> Unit): SchedulerTask {
         val task = SchedulerTickTask(action, interval)
-        pending.computeIfAbsent(current + delay) { ConcurrentLinkedQueue() } += task
+        pending.computeIfAbsent(current + delay.coerceAtLeast(1)) { ConcurrentLinkedQueue() } += task
         return task
     }
 }
