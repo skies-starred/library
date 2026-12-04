@@ -16,7 +16,7 @@ val JsonElement.asJsonObjectOrNull: JsonObject?
     }
 
 fun <T : Any> JsonElement?.deserialize(codec: Codec<T>): T? {
-    return codec.parse(JsonOps.INSTANCE, this).result().getOrNull()
+    return codec.parse(JsonOps.INSTANCE, this ?: return null).result().getOrNull()
 }
 
 fun <T : Any> T.serialize(codec: Codec<T>): JsonElement? {

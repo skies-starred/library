@@ -94,7 +94,8 @@ public abstract class ClientLanguageMixin {
         kontext$sb.setLength(0);
         kontext$hash0 = 0;
 
-        text.visit((style, str) -> {
+        //~ if >= 26.4 'visit' -> 'visitUnbounded'
+        text.visitUnbounded((style, str) -> {
             kontext$sb.append(str);
             kontext$hash0 = 31 * kontext$hash0 + kontext$hash(style);
 

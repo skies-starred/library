@@ -28,7 +28,8 @@ object ComponentFormatter {
     }
 
     private fun parse(component: Component, builder: StringBuilder) {
-        component.contents.visit({ style, text ->
+        //~ if >= 26.4 'visit' -> 'visitUnbounded'
+        component.contents.visitUnbounded({ style, text ->
             builder.appender(style)
             builder.append(text)
             Optional.empty<Any>()

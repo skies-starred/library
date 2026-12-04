@@ -163,7 +163,8 @@ abstract class AbstractTextReplacer {
         var chars = IntArray(128)
         var size = 0
 
-        input.visit({ style, str ->
+        //~ if >= 26.4 'visit' -> 'visitUnbounded'
+        input.visitUnbounded({ style, str ->
             var current = style
             val i1 = str.length
             var i2 = 0

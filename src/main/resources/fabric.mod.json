@@ -26,6 +26,7 @@
   "mixins": [
     "kontext.mixins.json"
   ],
+  "accessWidener": "${tweaker}",
   "custom": {
     "modmenu": {
       "update_checker": false,

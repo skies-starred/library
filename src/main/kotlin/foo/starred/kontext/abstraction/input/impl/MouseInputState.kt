@@ -26,10 +26,10 @@ object MouseInputState : IInputState {
     object Position {
         object Raw {
             val x: Float
-                get() = client.mouseHandler.xpos().toFloat()
+                get() = client.mouseHandler.xpos.toFloat()
 
             val y: Float
-                get() = client.mouseHandler.ypos().toFloat()
+                get() = client.mouseHandler.ypos.toFloat()
         }
 
         object Scaled {

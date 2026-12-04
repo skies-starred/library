@@ -36,6 +36,7 @@ dependencies {
 
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
+    accessWidenerPath = rootProject.file("src/main/resources/${mod("tweaker")}")
 
     runConfigs.named("client") {
         generateRunConfig = true
@@ -80,7 +81,7 @@ publishing {
 
 tasks {
     processResources {
-        val r = mapOf("id" to mod("id"), "name" to mod("name"), "version" to mod("version"), "minecraft" to lib("compatibility"))
+        val r = mapOf("id" to mod("id"), "name" to mod("name"), "version" to mod("version"), "minecraft" to lib("compatibility"), "tweaker" to mod("tweaker"))
 
         inputs.properties(r)
         filesMatching("fabric.mod.json") { expand(r) }
