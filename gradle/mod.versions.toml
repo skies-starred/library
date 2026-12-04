@@ -1,6 +1,6 @@
 [versions]
 id = "kontext"
 name = "Kontext"
-version = "2026.12.1"
+version = "2026.12.2"
 group = "foo.starred"
 tweaker = "kontext.accesswidener"
