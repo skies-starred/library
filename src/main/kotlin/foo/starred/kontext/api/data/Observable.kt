@@ -97,11 +97,11 @@ open class Observable<T>(initial: T) : IReactiveProperty<T> {
     }
 
     companion object {
-        infix fun Observable<Boolean>.and(other: IReactiveProperty<Boolean>): Observable<Boolean> {
+        infix fun Observable<Boolean>.and(other: Observable<Boolean>): Observable<Boolean> {
             return CombinedObservable(this, other) { left, right -> left && right }
         }
 
-        infix fun Observable<Boolean>.or(other: IReactiveProperty<Boolean>): Observable<Boolean> {
+        infix fun Observable<Boolean>.or(other: Observable<Boolean>): Observable<Boolean> {
             return CombinedObservable(this, other) { left, right -> left || right }
         }
     }
